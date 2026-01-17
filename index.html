@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn HTML - Simple Tutorials</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Lessons Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .lessons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .lesson-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .lesson-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+        }
+        
+        .lesson-number {
+            display: inline-block;
+            background-color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-body {
+            padding: 25px;
+        }
+        
+        .lesson-body h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .lesson-body p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .lesson-footer {
+            padding: 0 25px 25px;
+        }
+        
+        .start-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .start-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Code Editor Section */
+        .editor-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+        }
+        
+        .editor-header {
+            background-color: var(--dark);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .editor-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .tab {
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            background-color: var(--accent);
+        }
+        
+        .run-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .editor-body {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+        
+        @media (min-width: 992px) {
+            .editor-body {
+                flex-direction: row;
+            }
+        }
+        
+        .code-panel, .preview-panel {
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .code-panel {
+            border-right: 1px solid #eee;
+        }
+        
+        .code-header {
+            background-color: #f1f5f9;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        textarea {
+            width: 100%;
+            height: calc(100% - 50px);
+            padding: 20px;
+            border: none;
+            resize: none;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            background-color: #1e293b;
+            color: #e2e8f0;
+        }
+        
+        .preview-panel .code-header {
+            background-color: #f1f5f9;
+            color: var(--dark);
+        }
+        
+        .preview-frame {
+            width: 100%;
+            height: calc(100% - 50px);
+            border: none;
+            background-color: white;
+        }
+        
+        /* Progress Section */
+        .progress-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 30px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 30%;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .lessons-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Utility Classes */
+        .completed {
+            background-color: var(--success) !important;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .tag.html {
+            background-color: #e34c26;
+            color: white;
+        }
+        
+        .tag.css {
+            background-color: #264de4;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>LearnHTML</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#lessons">Lessons</a>
+                    <a href="#editor">Practice</a>
+                    <a href="#progress">Progress</a>
+                    <a href="#about">About</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Learn HTML the Easy Way</h1>
+            <p>Master web development fundamentals with our interactive HTML tutorials. No prior experience needed. Start building your first website today!</p>
+            <a href="#lessons" class="cta-button">Start Learning Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons">
+        <div class="container">
+            <div class="section-title">
+                <h2>HTML Tutorial Lessons</h2>
+                <p>Step-by-step lessons designed for absolute beginners</p>
+            </div>
+            
+            <div class="lessons-container">
+                <!-- Lesson 1 -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-number">1</div>
+                        <h3>HTML Basics</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p>Learn the fundamental structure of HTML documents, elements, tags, and attributes.</p>
+                        <div class="tags">
+                            <span class="tag html">HTML</span>
+                            <span class="tag">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="lesson-footer">
+                        <a href="#" class="start-btn" data-lesson="0">Start Lesson</a>
+                    </div>
+                </div>
+                
+                <!-- Lesson 2 -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-number">2</div>
+                        <h3>Text Formatting</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p>Master headings, paragraphs, lists, and text formatting tags for better content structure.</p>
+                        <div class="tags">
+                            <span class="tag html">HTML</span>
+                            <span class="tag">Text</span>
+                        </div>
+                    </div>
+                    <div class="lesson-footer">
+                        <a href="#" class="start-btn" data-lesson="1">Start Lesson</a>
+                    </div>
+                </div>
+                
+                <!-- Lesson 3 -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-number">3</div>
+                        <h3>Links & Images</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p>Learn how to add hyperlinks and images to create engaging and interactive web pages.</p>
+                        <div class="tags">
+                            <span class="tag html">HTML</span>
+                            <span class="tag">Media</span>
+                        </div>
+                    </div>
+                    <div class="lesson-footer">
+                        <a href="#" class="start-btn" data-lesson="2">Start Lesson</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Editor Section -->
+    <section id="editor">
+        <div class="container">
+            <div class="section-title">
+                <h2>Interactive Code Editor</h2>
+                <p>Practice HTML in real-time with instant preview</p>
+            </div>
+            
+            <div class="editor-container">
+                <div class="editor-header">
+                    <div class="editor-tabs">
+                        <div class="tab active" data-tab="html">HTML</div>
+                        <div class="tab" data-tab="css">CSS</div>
+                        <div class="tab" data-tab="result">Result</div>
+                    </div>
+                    <button class="run-btn" id="runCode">
+                        <i class="fas fa-play"></i> Run Code
+                    </button>
+                </div>
+                
+                <div class="editor-body">
+                    <div class="code-panel">
+                        <div class="code-header">HTML Editor</div>
+                        <textarea id="htmlCode" placeholder="Write your HTML code here...">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Web Page&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        h1 {
+            color: #4361ee;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+        &lt;p&gt;This is my first HTML page created with the LearnHTML tutorial.&lt;/p&gt;
+        &lt;p&gt;Try editing this code to see real-time changes!&lt;/p&gt;
+        &lt;h2&gt;My Skills:&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li&gt;HTML&lt;/li&gt;
+            &lt;li&gt;CSS&lt;/li&gt;
+            &lt;li&gt;Web Design&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button style="background-color: #4361ee; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;"&gt;
+            Learn More
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+                    </div>
+                    
+                    <div class="preview-panel">
+                        <div class="code-header">Live Preview</div>
+                        <iframe class="preview-frame" id="previewFrame"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress">
+        <div class="container">
+            <div class="section-title">
+                <h2>Your Learning Progress</h2>
+                <p>Track your journey to becoming an HTML expert</p>
+            </div>
+            
+            <div class="progress-container">
+                <h3>HTML Fundamentals Course</h3>
+                <p>Complete lessons to unlock your progress</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="progress-stats">
+                    <div>
+                        <h4 id="completedCount">0/10</h4>
+                        <p>Lessons Completed</p>
+                    </div>
+                    <div>
+                        <h4 id="progressPercent">0%</h4>
+                        <p>Overall Progress</p>
+                    </div>
+                    <div>
+                        <h4>Beginner</h4>
+                        <p>Current Level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo" style="color: white; margin-bottom: 20px;">
+                    <i class="fas fa-code"></i>
+                    <span>LearnHTML</span>
+                </div>
+                <p>Making HTML learning accessible and enjoyable for everyone.</p>
+                <p>Start your web development journey with our free interactive tutorials.</p>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 LearnHTML. All rights reserved. | Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for aspiring web developers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Code editor functionality
+        const htmlCode = document.getElementById('htmlCode');
+        const cssCode = document.getElementById('htmlCode'); // Using same for simplicity
+        const previewFrame = document.getElementById('previewFrame');
+        const runBtn = document.getElementById('runCode');
+        const tabs = document.querySelectorAll('.tab');
+        
+        // Initialize the preview
+        updatePreview();
+        
+        // Run code button
+        runBtn.addEventListener('click', updatePreview);
+        
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // In a more advanced version, this would switch between HTML/CSS/Result views
+                // For simplicity, we're just showing the result
+            });
+        });
+        
+        function updatePreview() {
+            const code = htmlCode.value;
+            previewFrame.srcdoc = code;
+        }
+        
+        // Lesson buttons
+        const lessonButtons = document.querySelectorAll('.start-btn');
+        const progressFill = document.getElementById('progressFill');
+        const completedCount = document.getElementById('completedCount');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        // Track completed lessons
+        let completed = [false, false, false];
+        
+        lessonButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lessonIndex = parseInt(this.getAttribute('data-lesson'));
+                
+                // Mark lesson as completed
+                if (!completed[lessonIndex]) {
+                    completed[lessonIndex] = true;
+                    this.classList.add('completed');
+                    this.innerHTML = '<i class="fas fa-check"></i> Completed';
+                    
+                    // Update progress
+                    updateProgress();
+                }
+                
+                // In a real app, this would load the lesson content
+                alert(`Starting Lesson ${lessonIndex + 1}! In a full application, this would load the lesson content.`);
+            });
+        });
+        
+        function updateProgress() {
+            const total = completed.length;
+            const done = completed.filter(Boolean).length;
+            const percent = Math.round((done / total) * 100);
+            
+            progressFill.style.width = `${percent}%`;
+            completedCount.textContent = `${done}/${total}`;
+            progressPercent.textContent = `${percent}%`;
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Auto-save code every 5 seconds
+        let saveTimer;
+        htmlCode.addEventListener('input', () => {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                localStorage.setItem('htmlCode', htmlCode.value);
+                console.log('Code auto-saved!');
+            }, 5000);
+        });
+        
+        // Load saved code on page load
+        window.addEventListener('load', () => {
+            const savedCode = localStorage.getItem('htmlCode');
+            if (savedCode) {
+                htmlCode.value = savedCode;
+                updatePreview();
+            }
+        });
+    </script>
+</body>
+</html>
